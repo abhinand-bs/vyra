@@ -50,17 +50,18 @@ function turbine(root,scale,shell,dark,alloy,accent,prop){
  skin(t,[[.63,.34],[.84,.282],[.9,.265]],alloy)
  for(let x of [-.61,.33]){let r=x<0?.523:.469;skin(t,[[x,r],[x+.015,r]],dark)}
  skin(t,[[-.75,.005],[-.72,.062],[-.61,.106],[-.55,.111]],dark,32)
+ const fan=group(t);fan.name="rotor"
  for(let j=0;j<32;j++){
  let a=tau*j/32
- add(t,grid(4,2,(i,q)=>{let f=i/4,r=.09+.33*f,b=a+.41*f*f+.085*q;return[-.625-.067*f+.048*q,r*sin(b),r*cos(b)]}),dark)
+ add(fan,grid(4,2,(i,q)=>{let f=i/4,r=.09+.33*f,b=a+.41*f*f+.085*q;return[-.625-.067*f+.048*q,r*sin(b),r*cos(b)]}),dark)
  }
  if(prop){
  skin(t,[[-1.55,.002],[-1.43,.12],[-1.26,.169],[-.84,.17]],dark)
- for(let j=0;j<6;j++){let p=group(t,-1.14);p.rotation.x=j*pi/3;spar(p,[[.09,-.06,.06,0,.04],[.75,-.048,.048,.046,.131],[1.29,-.027,.027,-.041,.098],[1.36,-.01,.01,-.08,.065]],dark);spar(p,[[1.3,-.025,.025,-.05,.097],[1.35,-.012,.012,-.08,.07]],accent)}
+ for(let j=0;j<6;j++){let p=group(fan,-1.14);p.rotation.x=j*pi/3;spar(p,[[.09,-.06,.06,0,.04],[.75,-.048,.048,.046,.131],[1.29,-.027,.027,-.041,.098],[1.36,-.01,.01,-.08,.065]],dark);spar(p,[[1.3,-.025,.025,-.05,.097],[1.35,-.012,.012,-.08,.07]],accent)}
  }
 }
 export function plane(k=0,registration='PX-041'){
- const o=new T.Group(),color=['#ff722d','#3389ef','#dc444e','#00bfae'][k],accent=make(color,.2),ink=make(0x16213a,.38),shell=make(0xe7ecf5,.45,.26),alloy=metal(),dark=make(0x242832,.39,.34),glass=make(0x112337,.42,.13)
+ const o=new T.Group(),color=['#ff722d','#3389ef','#dc444e','#00bfae'][k],accent=make(color,.2),ink=make(0x16213a,.38),shell=make(0xe7ecf5,.45,.26),alloy=metal(),dark=make(0x152034,.47,.32),glass=make(0x09254e,.55,.13)
  const r=[.484,.571,.439,.527][k],path=[[-5,.001,-.12],[-4.985,.14,-.12],[-4.94,.28,-.119],[-4.81,.49,-.108],[-4.63,.655,-.079],[-4.41,.75,-.044],[-4.05,.937,-.008],[-3.73,.995,0],[-3.28,1,0],[2.4,1,0],[2.95,.98,.012],[3.4,.88,.055],[4,.63,.163],[4.5,.355,.269],[4.93,.128,.298],[5,.035,.295]]
  skin(o,path.map(([x,d,y])=>[x,d*r,y]),paint(k,color,registration),80)
  function surface(x,a){let i=path.findIndex(v=>v[0]>=x),[l,u,b]=path[i-1],[h,v,c]=path[i],f=(x-l)/(h-l),z=(u+(v-u)*f)*r+.009;return [x,b+f*(c-b)+z*cos(a),z*sin(a)]}
@@ -91,7 +92,7 @@ export function plane(k=0,registration='PX-041'){
  else {let mount=group(p,0,.25);mount.rotation.x=-pi/2;spar(mount,[[0,-.55,1.32,0,.078],[.19,-.43,1.39,0,.076],[.36,.51,1.51,0,.06]],alloy)}
  turbine(p,s,k===1?ink:shell,dark,alloy,accent,k===3)
  }
- let lamp=add(g,new T.SphereGeometry(.039,12,8),new T.MeshBasicMaterial({color:sign===1?0xff351d:0x39ffbc}),sw+.09,h+.46,b)
+ let lamp=add(g,new T.SphereGeometry(.039,12,8),new T.MeshBasicMaterial({color:sign===1?0xff351d:0x39ffbc}),sw+.09,h+.46,b);lamp.name="beacon"
  }
  let fin=group(o,0,.27);fin.rotation.x=-pi/2
  const peak=k===2||k===3?1.24:1.52
@@ -102,12 +103,12 @@ export function plane(k=0,registration='PX-041'){
 }
 export function setup(canvas){
  const engine=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})
- engine.toneMapping=T.ACESFilmicToneMapping;engine.toneMappingExposure=1.05;engine.setClearColor(0,0)
+ engine.toneMapping=T.ACESFilmicToneMapping;engine.toneMappingExposure=1.08;engine.setClearColor(0,0)
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(29,1,.05,140)
  let pm=new T.PMREMGenerator(engine),room=new RoomEnvironment()
  scene.environment=pm.fromScene(room,.04).texture;room.dispose();pm.dispose();scene.environmentIntensity=.44
  const light=(v,c,i)=>{let a=new T.DirectionalLight(c,i);a.position.set(...v);scene.add(a);return a}
- light([-3,6,4],0xe7eeff,1.38); light([2,1,-5],0xc1daff,3.35);light([-2,-1,1],0xf7a670,.18)
+ light([-3,6,4],0xfff4df,1.62); light([2,1,-5],0xd5ebff,3.46);light([-2,-1,1],0xa0bffa,.32)
  return {engine,scene,cam}
 }
 export {make,add,group,skin,metal,grid,T}

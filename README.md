@@ -18,6 +18,14 @@ The question behind this project came from a [real tool-control occurrence inves
 
 > **Training simulator only.** The fleet, object placements, cameras, signal returns and staffing times are synthetic. No outcome grants maintenance approval or flight clearance. Use only fictional data.
 
+## [Launch the live simulator](https://vyra-hangar.onrender.com/)
+
+The public Render demo uses a temporary, isolated cookie session. It serves a fictional fleet without operator credentials or access to Supabase, n8n or Ollama. The session expires after 60 minutes of inactivity or earlier if the service restarts or reaches its session limit. Export any results you want to keep. The demo starts from [cloud.py](cloud.py) and exposes a versioned health probe at [/healthz](https://vyra-hangar.onrender.com/healthz).
+
+**Try the engine lab.** Separate the inlet, fan, compressor, combustor, turbine and nozzle. Select any numbered stage to learn what it does. Switch between progressive wear and sensor offset, then adjust the exercise threshold. The engine is a generic teaching model, shared across all four aircraft. The rotation and airflow effects are schematic.
+
+The [vibration model](trend.py) fits an ordinary least-squares line to the last 12–16 readings and reports the first crossing in a 20-cycle window. You can load a single column of 12–100 fictional readings in mm/s with no header. The chart sends only the parsed numbers and exercise settings to the server. It does not retain them. The trend is a teaching aid and has no field validation.
+
 ## Run locally
 
 Use Python 3.10 or newer and a recent WebGL 2 browser. The Python server uses the standard library. Three.js, fonts and aircraft renders ship in the repository. The default session runs offline.
@@ -100,7 +108,7 @@ python tools/study.py
 python tests/browser_check.py
 ```
 
-The 18 tests cover geometry, observation boundaries, inference, fleet coordination, revisions, HTTP validation, integration contracts and reference results. The study regenerates the JSON and prints the totals. The last command runs a separate browser session with cloud and model settings disabled. It needs WebGL 2 and Edge or Chromium. Set `VYRA_BROWSER` to the browser executable if automatic detection fails.
+The backend tests cover geometry, observation boundaries, inference, fleet coordination, revisions, HTTP validation, integration contracts and reference results. The study regenerates the JSON and prints the totals. The last command runs a separate browser session with cloud and model settings disabled. It needs WebGL 2 and Edge or Chromium. Set `VYRA_BROWSER` to the browser executable if automatic detection fails.
 
 ## Code map
 
@@ -116,4 +124,4 @@ The 18 tests cover geometry, observation boundaries, inference, fleet coordinati
 
 ## Deployment boundary
 
-This build serves one operator on loopback. It has no public account system, live imagery, certified detector or real maintenance integration. Keep the server private. Before a multi-user pilot, add identity, station-level access policies, calibrated hardware trials and independent review of the decision workflow.
+The desktop build serves one operator on loopback. The hosted build isolates each visitor in a short-lived demo session. It has no public account system, live imagery, certified detector or real maintenance integration. Keep the operator server private. Before a multi-user pilot, add identity, station-level access policies, calibrated hardware trials and independent review of the decision workflow.

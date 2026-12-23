@@ -37,7 +37,7 @@ async function refresh(){
  $('#system').innerHTML='<button class="status" data-act="settings"><span><i class="led"></i>'+(data.hosted?'Demo session':'Local server')+'</span></button>'+B('settings','gear','System details','round')
 }
 function nav(){
- $('#nav').innerHTML=[['fleet','plane','Fleet'],['ops','grid','Operations'],['lab','scan','Inspection lab'],['signals','nodes','Findings'],['research','research','Research'],['history','log','Activity']].map(([k,i,t])=>'<button class="'+(k===(tab==='study'?'research':tab==='schedule'?'ops':tab)?'on':'')+'" data-tab="'+k+'">'+I(i)+t+'</button>').join('')
+ $('#nav').innerHTML=[['fleet','plane','Fleet'],['engine','cube','Engine lab'],['ops','grid','Operations'],['lab','scan','Inspection lab'],['signals','nodes','Findings'],['research','research','Research'],['history','log','Activity']].map(([k,i,t])=>'<button class="'+(k===(tab==='study'?'research':tab==='schedule'?'ops':tab)?'on':'')+'" data-tab="'+k+'">'+I(i)+t+'</button>').join('')
 }
 const cards=()=>data.fleet.slice(page,page+4).map((a,j)=>'<button class="card '+(idx===page+j?'on':'')+'" data-act="pick:'+ (page+j)+'"><div class="spread"><span class="mono">'+a.id+'</span>'+tag(a.status)+'</div><img src="thumb'+a.kind+'.png" alt=""><div class="spread"><strong>'+a.model+'</strong><span class="muted">'+a.station+'</span></div></button>').join('')
 function home(t){
@@ -71,6 +71,14 @@ async function pageTo(k){
  sheet.close();vis?.destroy();vis=null
  tab=k;const t=++token;nav();$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)
  if(k==='fleet')return home(t)
+ if(k==='engine'){
+   const {power}=await import('./power.js')
+   if(t!==token)return
+   const engine=await power({root,a:ac(),selector:chooser(),api,download,toast,active:()=>token===t})
+   if(token===t)vis=engine
+   else engine?.destroy()
+   return
+ }
  if(k==='lab')return lab(t)
  if(k==='history')return historyPage()
  if(k==='ops')return operations()

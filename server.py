@@ -176,6 +176,9 @@ class Handler(BaseHTTPRequestHandler):
                 n=int(self.headers.get('Content-Length','0'));validate(0<n<8192)
                 d=json.loads(self.rfile.read(n));validate(type(d)==dict)
                 if p=='/api/change':return self.send(change(d))
+                if p=='/api/trend':
+                    from trend import forecast
+                    return self.send(forecast(d))
                 if p=='/api/batch':return self.send(batch(d['items'],d['bay']))
             elif p=='/api/fleet':
                 report=fleet()

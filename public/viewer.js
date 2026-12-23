@@ -100,9 +100,11 @@ export function mount(mode,a,d,v,display){
  if(el!==canvas)el.replaceWith(canvas)
  let model=lab?bench(d):{root:plane(a.kind,a.id)}
  const body=model.root;scene.add(body)
+ const fans=[],lights=[]
+ if(!lab) body.traverse(n=>{if(n.name==='rotor')fans.push(n);if(n.name==='beacon')lights.push(n)})
  const pin=[...host.querySelectorAll('.pin')]
  const pts=[[[ -1.65,-.45,2.29],[-1.47,-.42,2.27],[2.94,.2,1.12],[-1.76,.05,1.97]][a.kind],[.51,.02,1.54],[4.28,.99,.02]].map(x=>V(...x))
- let start=lab?[.38,.19,1.97]:[-11,3.45,8.7]
+ let start=lab?[.38,.19,1.97]:[-10.5,3.15,8.9]
  const centre=lab?V(0,0,.085):V(.52,0,.5),dir=V(...start).sub(centre)
  const yaw0=Math.atan2(dir.x,dir.z),angle0=Math.asin(dir.y/dir.length())
  let zoom=1,yaw=yaw0,angle=angle0,drag=null,spin=false,last=performance.now(),frame=0,ar=1,dirty=true,enter=performance.now(),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -119,6 +121,12 @@ export function mount(mode,a,d,v,display){
  frame=requestAnimationFrame(render)
  let dt=Math.min((now-last)/1000,.1);last=now
  if(spin&&!drag){yaw+=.23*dt;dirty=true}
+ if(!lab&&!reduced&&!drag&&now-(model.prev??0)>=42){
+ model.prev=now;dirty=true
+ fans.forEach(f=>f.rotation.x=now*(a.kind===3?.0013:.00024))
+ lights.forEach(light=>light.scale.setScalar(1+.6*Math.pow(Math.max(0,Math.cos(now*.004)),26)))
+ body.position.y=.031*Math.sin(now*.001);body.rotation.x=.011*Math.sin(now*.00083)
+ }
  if(!dirty||document.hidden)return
  let progress=reduced?1:clamp((now-enter)/900,0,1),s=(1-progress)**3
  dirty=(lab&&model.animate(reduced?now+800:now,1-s))||s>0
@@ -129,7 +137,7 @@ export function mount(mode,a,d,v,display){
  engine.render(scene,cam)
  if(!lab){
  host.querySelector('img').style.display='none'
- pin.forEach((el,i)=>{let pt=pts[i].clone().project(cam);el.style.left=(pt.x+1)*50+'%';el.style.top=(1-pt.y)*50+'%';el.style.visibility=Math.abs(pt.x)>.98||Math.abs(pt.y)>.94?'hidden':'visible'})
+ pin.forEach((el,i)=>{let pt=pts[i].clone().applyMatrix4(body.matrixWorld).project(cam);el.style.left=(pt.x+1)*50+'%';el.style.top=(1-pt.y)*50+'%';el.style.visibility=Math.abs(pt.x)>.98||Math.abs(pt.y)>.94?'hidden':'visible'})
  }
  }
  frame=requestAnimationFrame(render)
