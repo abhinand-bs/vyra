@@ -14,3 +14,4 @@ supabase/.branches/
 Thumbs.db
 
 .browser-*/
+browser-qa-*/

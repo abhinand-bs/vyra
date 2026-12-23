@@ -1,0 +1,53 @@
+{
+  "name": "VYRA · Synthetic review queue",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "63269b78-f412-4374-bd47-b621cd845ffd",
+      "name": "Inspection event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "74c88c4c-4b48-4066-a0ef-b22835525652",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vyra-review",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "835ec28a-9af9-4b11-8f90-7197ee9c667b",
+      "name": "Build training review ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.first().json.body;\nif (x.simulation!==true || !/^PX-\\d{3}$/.test(x.tail) || !['Signal found','Reviewed','Unresolved'].includes(x.status)) throw Error('Unsupported event');\nconst bay=['Engine bay','Wing root','Tail section'][x.bay];\nif(!bay) throw Error('Unknown bay');\nconst queue=x.status==='Reviewed'?'Archive':x.status==='Signal found'?'Inspect evidence':'Unresolved search';\nreturn [{json:{simulation:true, ticket:x.id, revision:x.rev, aircraft:x.tail, bay, queue, caption:x.tail+' / '+bay+' / '+queue, timestamp:x.stamp}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Inspection event": {
+      "main": [
+        [
+          {
+            "node": "Build training review ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

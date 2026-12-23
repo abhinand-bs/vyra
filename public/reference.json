@@ -1,0 +1,482 @@
+[
+  {
+    "model": "Aster 900",
+    "bay": "Engine bay",
+    "power": 40,
+    "active": 323,
+    "fixed": 277,
+    "runs": 384,
+    "active_views": 3.18,
+    "fixed_views": 3.72
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Engine bay",
+    "power": 65,
+    "active": 375,
+    "fixed": 333,
+    "runs": 384,
+    "active_views": 2.27,
+    "fixed_views": 2.95
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Engine bay",
+    "power": 85,
+    "active": 383,
+    "fixed": 352,
+    "runs": 384,
+    "active_views": 2.06,
+    "fixed_views": 2.58
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Engine bay",
+    "power": 100,
+    "active": 384,
+    "fixed": 362,
+    "runs": 384,
+    "active_views": 1.82,
+    "fixed_views": 2.43
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Wing root",
+    "power": 40,
+    "active": 313,
+    "fixed": 255,
+    "runs": 384,
+    "active_views": 3.35,
+    "fixed_views": 3.98
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Wing root",
+    "power": 65,
+    "active": 370,
+    "fixed": 313,
+    "runs": 384,
+    "active_views": 2.51,
+    "fixed_views": 3.32
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Wing root",
+    "power": 85,
+    "active": 377,
+    "fixed": 335,
+    "runs": 384,
+    "active_views": 2.14,
+    "fixed_views": 2.92
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Wing root",
+    "power": 100,
+    "active": 380,
+    "fixed": 345,
+    "runs": 384,
+    "active_views": 2.18,
+    "fixed_views": 2.77
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Tail section",
+    "power": 40,
+    "active": 338,
+    "fixed": 234,
+    "runs": 384,
+    "active_views": 2.92,
+    "fixed_views": 4.12
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Tail section",
+    "power": 65,
+    "active": 377,
+    "fixed": 286,
+    "runs": 384,
+    "active_views": 2.04,
+    "fixed_views": 3.48
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Tail section",
+    "power": 85,
+    "active": 381,
+    "fixed": 310,
+    "runs": 384,
+    "active_views": 1.77,
+    "fixed_views": 3.2
+  },
+  {
+    "model": "Aster 900",
+    "bay": "Tail section",
+    "power": 100,
+    "active": 381,
+    "fixed": 317,
+    "runs": 384,
+    "active_views": 1.71,
+    "fixed_views": 3.1
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Engine bay",
+    "power": 40,
+    "active": 319,
+    "fixed": 268,
+    "runs": 384,
+    "active_views": 3.12,
+    "fixed_views": 3.72
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Engine bay",
+    "power": 65,
+    "active": 381,
+    "fixed": 319,
+    "runs": 384,
+    "active_views": 2.09,
+    "fixed_views": 2.99
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Engine bay",
+    "power": 85,
+    "active": 381,
+    "fixed": 332,
+    "runs": 384,
+    "active_views": 1.84,
+    "fixed_views": 2.76
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Engine bay",
+    "power": 100,
+    "active": 384,
+    "fixed": 342,
+    "runs": 384,
+    "active_views": 1.76,
+    "fixed_views": 2.59
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Wing root",
+    "power": 40,
+    "active": 307,
+    "fixed": 238,
+    "runs": 384,
+    "active_views": 3.2,
+    "fixed_views": 4.09
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Wing root",
+    "power": 65,
+    "active": 375,
+    "fixed": 292,
+    "runs": 384,
+    "active_views": 2.2,
+    "fixed_views": 3.52
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Wing root",
+    "power": 85,
+    "active": 380,
+    "fixed": 315,
+    "runs": 384,
+    "active_views": 1.98,
+    "fixed_views": 3.23
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Wing root",
+    "power": 100,
+    "active": 384,
+    "fixed": 323,
+    "runs": 384,
+    "active_views": 1.93,
+    "fixed_views": 3.07
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Tail section",
+    "power": 40,
+    "active": 342,
+    "fixed": 239,
+    "runs": 384,
+    "active_views": 2.8,
+    "fixed_views": 4.05
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Tail section",
+    "power": 65,
+    "active": 382,
+    "fixed": 289,
+    "runs": 384,
+    "active_views": 1.92,
+    "fixed_views": 3.41
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Tail section",
+    "power": 85,
+    "active": 383,
+    "fixed": 306,
+    "runs": 384,
+    "active_views": 1.78,
+    "fixed_views": 3.15
+  },
+  {
+    "model": "Nova 320",
+    "bay": "Tail section",
+    "power": 100,
+    "active": 382,
+    "fixed": 310,
+    "runs": 384,
+    "active_views": 1.73,
+    "fixed_views": 3.05
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Engine bay",
+    "power": 40,
+    "active": 342,
+    "fixed": 277,
+    "runs": 384,
+    "active_views": 2.61,
+    "fixed_views": 3.57
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Engine bay",
+    "power": 65,
+    "active": 382,
+    "fixed": 324,
+    "runs": 384,
+    "active_views": 1.76,
+    "fixed_views": 2.89
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Engine bay",
+    "power": 85,
+    "active": 384,
+    "fixed": 331,
+    "runs": 384,
+    "active_views": 1.69,
+    "fixed_views": 2.62
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Engine bay",
+    "power": 100,
+    "active": 384,
+    "fixed": 339,
+    "runs": 384,
+    "active_views": 1.59,
+    "fixed_views": 2.52
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Wing root",
+    "power": 40,
+    "active": 341,
+    "fixed": 249,
+    "runs": 384,
+    "active_views": 2.85,
+    "fixed_views": 3.96
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Wing root",
+    "power": 65,
+    "active": 379,
+    "fixed": 298,
+    "runs": 384,
+    "active_views": 2.02,
+    "fixed_views": 3.36
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Wing root",
+    "power": 85,
+    "active": 384,
+    "fixed": 315,
+    "runs": 384,
+    "active_views": 1.78,
+    "fixed_views": 3.02
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Wing root",
+    "power": 100,
+    "active": 384,
+    "fixed": 322,
+    "runs": 384,
+    "active_views": 1.73,
+    "fixed_views": 2.91
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Tail section",
+    "power": 40,
+    "active": 356,
+    "fixed": 239,
+    "runs": 384,
+    "active_views": 2.45,
+    "fixed_views": 4.19
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Tail section",
+    "power": 65,
+    "active": 379,
+    "fixed": 290,
+    "runs": 384,
+    "active_views": 1.64,
+    "fixed_views": 3.54
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Tail section",
+    "power": 85,
+    "active": 381,
+    "fixed": 305,
+    "runs": 384,
+    "active_views": 1.59,
+    "fixed_views": 3.31
+  },
+  {
+    "model": "Vela 70",
+    "bay": "Tail section",
+    "power": 100,
+    "active": 383,
+    "fixed": 313,
+    "runs": 384,
+    "active_views": 1.52,
+    "fixed_views": 3.2
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Engine bay",
+    "power": 40,
+    "active": 307,
+    "fixed": 255,
+    "runs": 384,
+    "active_views": 3.26,
+    "fixed_views": 3.9
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Engine bay",
+    "power": 65,
+    "active": 372,
+    "fixed": 306,
+    "runs": 384,
+    "active_views": 2.34,
+    "fixed_views": 3.27
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Engine bay",
+    "power": 85,
+    "active": 380,
+    "fixed": 323,
+    "runs": 384,
+    "active_views": 2.18,
+    "fixed_views": 3.02
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Engine bay",
+    "power": 100,
+    "active": 384,
+    "fixed": 340,
+    "runs": 384,
+    "active_views": 1.84,
+    "fixed_views": 2.89
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Wing root",
+    "power": 40,
+    "active": 303,
+    "fixed": 251,
+    "runs": 384,
+    "active_views": 3.44,
+    "fixed_views": 3.97
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Wing root",
+    "power": 65,
+    "active": 358,
+    "fixed": 303,
+    "runs": 384,
+    "active_views": 2.48,
+    "fixed_views": 3.39
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Wing root",
+    "power": 85,
+    "active": 375,
+    "fixed": 325,
+    "runs": 384,
+    "active_views": 2.16,
+    "fixed_views": 3.07
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Wing root",
+    "power": 100,
+    "active": 375,
+    "fixed": 336,
+    "runs": 384,
+    "active_views": 2.11,
+    "fixed_views": 2.92
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Tail section",
+    "power": 40,
+    "active": 315,
+    "fixed": 247,
+    "runs": 384,
+    "active_views": 3.29,
+    "fixed_views": 4.17
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Tail section",
+    "power": 65,
+    "active": 371,
+    "fixed": 304,
+    "runs": 384,
+    "active_views": 2.19,
+    "fixed_views": 3.57
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Tail section",
+    "power": 85,
+    "active": 374,
+    "fixed": 321,
+    "runs": 384,
+    "active_views": 2.0,
+    "fixed_views": 3.31
+  },
+  {
+    "model": "Kestrel 42",
+    "bay": "Tail section",
+    "power": 100,
+    "active": 383,
+    "fixed": 328,
+    "runs": 384,
+    "active_views": 1.89,
+    "fixed_views": 3.23
+  }
+]
