@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.local.json
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+Thumbs.db
+
+.browser-*/
