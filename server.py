@@ -1,6 +1,6 @@
 """VYRA | single-operator simulator with optional Supabase persistence."""
 from pathlib import Path
-import os,sys,time,datetime,json,copy,threading,webbrowser,mimetypes,secrets
+import os,sys,time,datetime,json,copy,threading,webbrowser,mimetypes,secrets,contextvars
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.request import Request,urlopen
 from urllib.parse import urlsplit,parse_qs
@@ -151,9 +151,12 @@ def batch(items,bay):
             return dict(tail=d['tail'],status=r['status'],webhook=r.get('webhook'))
         except (RuntimeError,ValueError):return dict(tail=d['tail'],status='Skipped')
         except Exception:return dict(tail=d['tail'],status='Storage error')
-    with ThreadPoolExecutor(4) as ex:return list(ex.map(one,items))
+    with ThreadPoolExecutor(4) as ex:
+        futures=[ex.submit(contextvars.copy_context().run,one,item) for item in items]
+        return [future.result() for future in futures]
 
 class Handler(BaseHTTPRequestHandler):
+    hosted=False
     def log_message(self,*a):pass
     def send(self,x,code=200,mime='application/json'):
         b=x if isinstance(x,bytes) else encode(x)
@@ -165,15 +168,19 @@ class Handler(BaseHTTPRequestHandler):
     def handle_api(self):
         try:
             h=self.headers.get('Host')
-            if h not in ['127.0.0.1:'+str(self.server.server_port),'localhost:'+str(self.server.server_port)]:return self.send({'error':'Use local host'},403)
+            if not self.hosted and h not in ['127.0.0.1:'+str(self.server.server_port),'localhost:'+str(self.server.server_port)]:return self.send({'error':'Use local host'},403)
             u=urlsplit(self.path);p=u.path;q=parse_qs(u.query)
             if self.command=='POST':
-                if self.headers.get('Origin') not in (None,'http://'+h) or self.headers.get_content_type()!='application/json':return self.send({'error':'Use same-origin JSON'},403)
+                same_origin = ('https://'+os.environ.get('RENDER_EXTERNAL_HOSTNAME',h)) if self.hosted else 'http://'+h
+                if self.headers.get('Origin') not in (None,same_origin) or self.headers.get_content_type()!='application/json':return self.send({'error':'Use same-origin JSON'},403)
                 n=int(self.headers.get('Content-Length','0'));validate(0<n<8192)
                 d=json.loads(self.rfile.read(n));validate(type(d)==dict)
                 if p=='/api/change':return self.send(change(d))
                 if p=='/api/batch':return self.send(batch(d['items'],d['bay']))
-            elif p=='/api/fleet':return self.send(fleet())
+            elif p=='/api/fleet':
+                report=fleet()
+                if self.hosted:report.update(hosted=True,storage='Private demo session')
+                return self.send(report)
             elif p=='/api/case':return self.send(case_view(q['tail'][0],int(q['bay'][0])))
             elif p=='/api/benchmark':
                 k=int(q['kind'][0]);bay=int(q['bay'][0]);power=int(q['power'][0])

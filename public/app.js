@@ -34,7 +34,7 @@ async function api(path,d){
 }
 async function refresh(){
  data=await api('fleet')
- $('#system').innerHTML='<button class="status" data-act="settings"><span><i class="led"></i>Local server</span></button>'+B('settings','gear','System details','round')
+ $('#system').innerHTML='<button class="status" data-act="settings"><span><i class="led"></i>'+(data.hosted?'Demo session':'Local server')+'</span></button>'+B('settings','gear','System details','round')
 }
 function nav(){
  $('#nav').innerHTML=[['fleet','plane','Fleet'],['ops','grid','Operations'],['lab','scan','Inspection lab'],['signals','nodes','Findings'],['research','research','Research'],['history','log','Activity']].map(([k,i,t])=>'<button class="'+(k===(tab==='study'?'research':tab==='schedule'?'ops':tab)?'on':'')+'" data-tab="'+k+'">'+I(i)+t+'</button>').join('')
@@ -64,7 +64,7 @@ function details(){
  openSheet(ac().model,'<div class="spread"><span class="mono">'+ac().id+' · '+stationName()+'</span>'+tag(ac().status)+'</div><img class="side" alt="" src="hero'+ac().kind+'.png"><p>Fictional '+ac().category.toLowerCase()+' · Select a training assembly to inspect its evidence.</p>'+ac().bays.map((b,i)=>txt('zone:'+i,'<strong>'+data.zones[i]+'</strong>'+tag(b.status)+'<span>'+b.shots+' views</span>'+I('right'),'listRow')).join(''))
 }
 function settings(){
- openSheet('System details','<p>VYRA / Fleet inspection simulator</p>'+[['Backend','Local Python'],['Storage',data.storage],['Agent team','6 inspection + 3 fleet roles'],['Local model',data.model?'Configured':'Planner only'],['n8n webhook',data.automation?'Configured':'Off'],['Aircraft',data.fleet.length+' synthetic twins']].map(([k,v])=>'<div class="spread row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'<p>'+(data.storage!=='Supabase'?'Cases stay in memory until server shutdown. Export a record from Activity to keep a copy.':'Changes persist to the configured Supabase project.')+'</p><p>Training only. The simulated camera, models and results cannot establish airworthiness or replace maintenance procedures.</p>'+txt('export',I('download')+'Export activity'))
+ openSheet('System details','<p>VYRA / Fleet inspection simulator</p>'+[['Backend',data.hosted?'Render · Python':'Local Python'],['Storage',data.storage],['Agent team','6 inspection + 3 fleet roles'],['Local model',data.model?'Configured':'Planner only'],['n8n webhook',data.automation?'Configured':'Off'],['Aircraft',data.fleet.length+' synthetic twins']].map(([k,v])=>'<div class="spread row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'<p>'+(data.storage!=='Supabase'?data.hosted?'Your demo is isolated. It resets after an hour of inactivity, server restart or capacity eviction. Export your activity to keep a copy.':'Cases stay in memory until server shutdown. Export a record from Activity to keep a copy.':'Changes persist to the configured Supabase project.')+'</p><p>Training only. The simulated camera, models and results cannot establish airworthiness or replace maintenance procedures.</p>'+txt('export',I('download')+'Export activity'))
 }
 async function pageTo(k){
  if(busy)return
