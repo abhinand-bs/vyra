@@ -103,7 +103,7 @@ export function mount(mode,a,d,v,display){
  const fans=[],lights=[]
  if(!lab) body.traverse(n=>{if(n.name==='rotor')fans.push(n);if(n.name==='beacon')lights.push(n)})
  const pin=[...host.querySelectorAll('.pin')]
- const pts=[[[ -1.65,-.45,2.29],[-1.47,-.42,2.27],[2.94,.2,1.12],[-1.76,.05,1.97]][a.kind],[.51,.02,1.54],[4.28,.99,.02]].map(x=>V(...x))
+ const pts=[[[-1.39,-.48,1.67],[-1.46,-.48,1.85],[2.94,.2,1.06],[-1.76,.05,1.94]][a.kind],[.51,.02,1.54],[4.28,.99,.02]].map(x=>V(...x))
  let start=lab?[.38,.19,1.97]:[-10.5,3.15,8.9]
  const centre=lab?V(0,0,.085):V(.52,0,.5),dir=V(...start).sub(centre)
  const yaw0=Math.atan2(dir.x,dir.z),angle0=Math.asin(dir.y/dir.length())

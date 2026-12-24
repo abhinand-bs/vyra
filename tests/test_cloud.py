@@ -29,5 +29,15 @@ with cloud.application(('127.0.0.1',0)) as http:
     for cookie,rev in [(a,1),(b,0)]:
         rows=json.loads(query('/api/fleet',cookie)[2])['fleet']
         assert [r['rev'] for r in rows[:2]]==[rev,rev]
+    spec=dict(op='plan',tail='PX-101',budget=1,bay=1,text='survey my station')
+    code,_,raw=query('/api/mission',a,spec)
+    assert code==200
+    step=dict(op='step',id=json.loads(raw)['id'],cursor=0)
+    code,_,raw=query('/api/mission',a,step)
+    assert code==200 and len(json.loads(raw)['steps'])==1
+    assert query('/api/mission',b,dict(op='latest'))[2]==b'null'
+    assert query('/api/mission',b,step)[0]==400
+    code,_,raw=query('/api/hangar',a,dict(station='Bengaluru',slots=[[71,74,21],[41,43,15],[36,36,11]],margin=2))
+    assert code==200 and len(json.loads(raw)['assigned'])==3
     http.shutdown()
 """],cwd=Path(__file__).resolve().parents[1],check=True,timeout=30)

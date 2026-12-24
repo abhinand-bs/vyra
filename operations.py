@@ -57,3 +57,41 @@ def coordinate(rows):
     stations=dispatch(rows,jobs)
     return dict(findings=findings,queue=jobs,stations=stations)
 
+
+
+def allocate(report,config):
+    from simulation import AIRCRAFT, BASES,validate,REGISTRY
+    station=config.get('station')
+    slots=config.get('slots')
+    gap=config.get('margin')
+    validate(station in BASES and type(slots)==list and len(slots)==3)
+    validate(type(gap) in (int,float) and 0<=gap<=6)
+    validate(all(type(s)==list and len(s)==3 and all(type(x) in (int,float) and 0<=x<=100 for x in s) for s in slots))
+    eligible={}
+    for job in report['ops']['queue']:
+        if job['station']==station:eligible.setdefault(job['tail'],job)
+    options=[]
+    for tail,j in eligible.items():
+        t=AIRCRAFT[j['kind']]
+        need=[round(t['span']+2*gap,3),round(t['length']+2*gap,3),round(t['height']+gap,3)]
+        spare=[[round(a-b,3) for a,b in zip(s,need)] for s in slots]
+        fits=[i for i,room in enumerate(spare) if min(room)>=0]
+        options.append(dict(tail=tail,kind=j['kind'],model=REGISTRY[tail]['model'],bay=j['bay'],
+                            task=j['task'],score=j['score'],need=need,spare=spare,fits=fits))
+    dp={0:(0,0,[])}
+    for i,c in enumerate(options):
+        updated=dp.copy()
+        for mask,(score,space,jobs) in dp.items():
+            for slot in c['fits']:
+                if mask&(1<<slot):continue
+                m=mask|(1<<slot)
+                waste=slots[slot][0]*slots[slot][1]-c['need'][0]*c['need'][1]
+                candidate=(score+c['score'],space-waste,jobs+[(slot,i)])
+                if m not in updated or candidate[:2]>updated[m][:2]:updated[m]=candidate
+        dp=updated
+    score,space,jobs=max(dp.values(),key=lambda a:(len(a[2]),a[0],a[1]))
+    assigned=[None]*len(slots)
+    for slot,i in jobs:assigned[slot]=options[i]
+    deferred=[c for i,c in enumerate(options) if not any(j==i for _,j in jobs)]
+    return dict(station=station,slots=slots,margin=gap,assigned=assigned,deferred=deferred,
+                score=round(score,2),noFit=sum(not c['fits'] for c in options))

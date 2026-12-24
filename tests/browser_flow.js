@@ -3,7 +3,9 @@ const click=c=>{let a=$('[data-act="'+c+'"]');if(!a||a.disabled)throw Error(c+' 
 const until=async test=>{for(let i=0;i<150;i++){if(test())return;await wait(80)} throw Error('Timed out '+test+' '+$('#toast').textContent)}
 const ok=(v,k)=>{if(!v)throw Error(k)}
 await until(()=>$('.scene canvas')&&$('.scene img').style.display==='none')
-click('more');click('reset');click('next');click('pick:6');await wait(500);ok($('h1').innerText==='Vela 70','card')
+click('details');ok($('dialog').innerText.includes('Trent XWB-84'),'manufacturer')
+click('compare');ok(document.querySelectorAll('.typeCompare article').length===4,'types');click('close')
+click('more');click('reset');click('next');click('pick:6');await wait(500);ok($('h1').innerText==='G800','card')
 $('[data-tab=engine]').click()
 await until(()=>$('#plot svg') && $('.engineStage canvas') && $('[data-stage="2"]:not([hidden])'))
 $('[data-stage="2"]').click();ok($('#explain h3').textContent==='Compressor','stage')
@@ -33,6 +35,18 @@ ok($('#results').innerText.includes('Signal at A2'),'signal')
 click('review');await until(()=>!$('.pending'))
 click('replay');await until(()=>!$('.pending'));click('mode:beam')
 await wait(650)
-return 'PASS: engine, regression, plane switch, bulk 120, benchmark, empty bay, scan, site A2, agents, review, replay '+$('#results').innerText
+$('[data-tab=agents]').click()
+await until(()=>$('#budget'))
+$('#budget').value='2';$('#budget').dispatchEvent(new Event('input'))
+$('#plan').click();await until(()=>$('#execute'))
+ok(document.querySelectorAll('.fleetDots span').length===30,'scope')
+$('#execute').click()
+await until(()=>document.querySelectorAll('[data-past]').length===2)
+ok($('.decision').innerText.includes('referee'),'council')
+$('[data-tab=ops]').click();click('hangar');await until(()=>$('#overflow h2'))
+ok(document.querySelectorAll('.overhead').length===3,'slot count')
+$('#margin').value='6';$('#margin').dispatchEvent(new Event('change'))
+await until(()=>$('.held .amber'))
+return 'PASS: missions, hangars, data, engine, regression, plane switch, bulk 120, benchmark, empty bay, scan, site A2, agents, review, replay '+$('#overflow h2').innerText
 
 

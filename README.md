@@ -4,7 +4,7 @@
 
 **A flight line, six camera angles and a missing tool. Where would you look next?**
 
-<img width="820" src="public/hero0.png" alt="Aster 900, one of four interactive aircraft in the VYRA hangar">
+<img width="820" src="public/hero0.png" alt="A350-900 training illustration, one of four interactive aircraft in the VYRA hangar">
 
 **120 aircraft** · **6 Indian stations** · **360 inspection bays** · **18,432 trials per policy**
 
@@ -25,6 +25,29 @@ The public Render demo uses a temporary, isolated cookie session. It serves a fi
 **Try the engine lab.** Separate the inlet, fan, compressor, combustor, turbine and nozzle. Select any numbered stage to learn what it does. Switch between progressive wear and sensor offset, then adjust the exercise threshold. The engine is a generic teaching model, shared across all four aircraft. The rotation and airflow effects are schematic.
 
 The [vibration model](trend.py) fits an ordinary least-squares line to the last 12–16 readings and reports the first crossing in a 20-cycle window. You can load a single column of 12–100 fictional readings in mm/s with no header. The chart sends only the parsed numbers and exercise settings to the server. It does not retain them. The trend is a teaching aid and has no field validation.
+
+## Aircraft with traceable specifications
+
+| Type | Length | Span | Height | Published source |
+| --- | ---: | ---: | ---: | --- |
+| A350-900 | 66.8 m | 64.75 m | 17.05 m | [Airbus A350 family · technical data](https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/airbus-a350-family-facts-and-figures_january-2025.pdf#page=3) |
+| A320neo | 37.57 m | 35.8 m | 11.76 m | [Airbus A320 family · technical data](https://www.airbus.com/sites/default/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf#page=5) |
+| G800 | 30.4 m | 31.39 m | 7.78 m | [Gulfstream G800 · technical specifications](https://www.gulfstream.com/en/aircraft/gulfstream-g800/) |
+| ATR 72-600 | 27.166 m | 27.05 m | 7.65 m | [ATR 72-600 · performance](https://www.atr-aircraft.com/wp-content/uploads/2026/11/260611-Digital-72_600Brochure-3.pdf#page=2) · [Dimensions](https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf#page=1) |
+
+Select **Fleet → Compare types** or open **Airframe details** for the published data. Range depends on payload, reserves and configuration. The [reference file](public/aircraft.json) links each aircraft type to its manufacturer and records the range assumptions. Interactive models use these span-to-length ratios. Meshes, liveries, fallback stills and inspection geometry are illustrative. The 120 PX identifiers, six station assignments and simulated faults are fictional. No live airline records are used.
+
+## Run an agent mission
+
+1. Open **Agents** and choose **Same model**, **Station**, **Blind spots** or **One aircraft**. You can also describe a search in a short sentence.
+2. Choose 1 to 30 captures and select **Build plan**. Check the scope before running. Rebuild if the classifier misunderstood you.
+3. Choose **Step once** to watch a decision or **Run mission** to let the team replan after each capture. Pause between actions. Leaving the page pauses the loop after the current request.
+4. Review proposals and predicted returns. Select a capture to see the decision that led to it. **Export mission** saves the record. The server remembers only the latest plan in the session.
+5. Open **Operations → Hangar planner**. Increase the example margin from 2 m to 6 m to see how the assignment changes.
+
+[Mission control](mission.py) uses a naïve Bayes classifier trained on 28 phrases, Bayesian belief updates, four proposal policies and a bounded search tool. Dispatch prioritises the least visited eligible aircraft and the referee evaluates candidate views. For single-aircraft searches with multiple captures remaining, it also evaluates each possible follow-up view after a miss. No policy receives the hidden target or can record a human review. The hosted service uses no external language model. The optional local Ollama model only assists the simpler Inspection lab loop.
+
+The [hangar planner](operations.py) tests rectangular envelopes against three simulated bays. It adds a configurable margin on the sides, front, back and above. A dynamic program maximises occupancy, then priority, then minimises unused floor area. This model omits doors, tow geometry, access paths and operational clearances.
 
 ## Run locally
 
@@ -57,6 +80,8 @@ Open [127.0.0.1:8790](http://127.0.0.1:8790/) if the browser stays closed. Use `
 | --- | ---: | ---: |
 | Fixed first-six sweep | 14,533 / 18,432 | 78.85% |
 | Adaptive planner | 17,558 / 18,432 | 95.26% |
+
+This experiment evaluates the original Inspection lab policy. The new multi-agent mission referee has a different utility function and no claimed field accuracy.
 
 The adaptive policy found **3,025 more simulated objects** across the same placements and sensor draws. It scored higher in all 48 configurations. The difference is **16.41 percentage points** in this particular simulator.
 

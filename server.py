@@ -6,7 +6,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urlsplit,parse_qs
 from urllib.error import HTTPError
 from concurrent.futures import ThreadPoolExecutor
-from simulation import FLEET,REGISTRY,BAYS,fresh,advance,result,analyse,benchmark,validate,geometry,matrix
+from simulation import AIRCRAFT,FLEET,REGISTRY,BAYS,fresh,advance,result,analyse,benchmark,validate,geometry,matrix
 
 ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
@@ -23,6 +23,7 @@ class Repository:
     def __init__(self):
         self.url=os.getenv('SUPABASE_URL','').rstrip('/')
         self.secret=os.getenv('SUPABASE_SECRET_KEY','')
+        self.mission=None
         self.data={};self.lock=threading.RLock();self.gateway=False;self.offline=False
         if bool(self.url)!=bool(self.secret):raise RuntimeError('Both Supabase variables are required')
         if self.url:
@@ -72,7 +73,7 @@ def fleet():
     with repo.lock:
         from operations import coordinate
         rows=[rowinfo(a) for a in FLEET]
-        return dict(fleet=rows,ops=coordinate(rows),zones=BAYS,storage='Offline session' if repo.offline else 'Supabase' if repo.url else 'Session memory',
+        return dict(fleet=rows,types=AIRCRAFT,ops=coordinate(rows),zones=BAYS,storage='Offline session' if repo.offline else 'Supabase' if repo.url else 'Session memory',
             automation=bool(os.getenv('N8N_WEBHOOK_URL') and os.getenv('N8N_TOKEN')),model=bool(os.getenv('VYRA_MODEL')),
             log=sorted([e for r in repo.data.values() for e in r['log']],key=lambda x:x['t'],reverse=True)[:300])
 def case_view(tail,bay):
@@ -94,7 +95,7 @@ def advise(b):
         return v,'Local model + planner'
     except Exception:return None,'Planner · model unavailable'
 
-def change(d):
+def change(d,mission_id=None):
     tail=d.get('tail');bay=d.get('bay');op=d.get('op')
     validate(isinstance(tail,str) and tail in REGISTRY and type(bay)==int and bay in range(3))
     with repo.lock:
@@ -115,7 +116,7 @@ def change(d):
             c['review']=True;label='Simulated finding reviewed'
         elif op in ('scan','run'):
             validate(analyse(c)['ranked'],'Start a new challenge')
-            method='Manual' if d.get('view') is not None else 'Entropy planner'
+            method='Agent mission' if mission_id else 'Manual' if d.get('view') is not None else 'Entropy planner'
             for _ in range(1 if op=='scan' else 6):
                 b=analyse(c)
                 if not b['ranked']:break
@@ -127,6 +128,7 @@ def change(d):
     b=analyse(c)
     entry=dict(id=secrets.token_hex(8),t=time.time(),stamp=now(),tail=tail,bay=bay,label=label,
                status=b['status'],views=c['steps'][prior:],rev=row['rev']+1)
+    if mission_id:entry['mission']=mission_id
     row['log']=[entry,*row['log']][:100]
     with repo.lock:
         if repo.data.get(tail,blank())['rev']!=row['rev']:raise RuntimeError('Concurrent change. Refresh.')
@@ -175,6 +177,12 @@ class Handler(BaseHTTPRequestHandler):
                 if self.headers.get('Origin') not in (None,same_origin) or self.headers.get_content_type()!='application/json':return self.send({'error':'Use same-origin JSON'},403)
                 n=int(self.headers.get('Content-Length','0'));validate(0<n<8192)
                 d=json.loads(self.rfile.read(n));validate(type(d)==dict)
+                if p=='/api/mission':
+                    from mission import handle
+                    return self.send(handle(repo,d,case_view,change))
+                if p=='/api/hangar':
+                    from operations import allocate
+                    return self.send(allocate(fleet(),d))
                 if p=='/api/change':return self.send(change(d))
                 if p=='/api/trend':
                     from trend import forecast

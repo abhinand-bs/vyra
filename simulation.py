@@ -3,7 +3,10 @@ from functools import lru_cache
 from math import hypot, log2, prod, cos, radians
 import secrets, random, hashlib
 
-MODELS=['Aster 900','Nova 320','Vela 70','Kestrel 42']
+import json
+from pathlib import Path
+AIRCRAFT=json.loads((Path(__file__).parent/'public'/'aircraft.json').read_text('utf8'))
+MODELS=[a['model'] for a in AIRCRAFT]
 CLASSES=['Widebody jet','Narrowbody jet','Business jet','Turboprop']
 BASES=['Bengaluru','Mumbai','Hyderabad','Delhi','Kochi','Chennai']
 BAYS=['Engine bay','Wing root','Tail section']

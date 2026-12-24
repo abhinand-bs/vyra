@@ -37,12 +37,12 @@ async function refresh(){
  $('#system').innerHTML='<button class="status" data-act="settings"><span><i class="led"></i>'+(data.hosted?'Demo session':'Local server')+'</span></button>'+B('settings','gear','System details','round')
 }
 function nav(){
- $('#nav').innerHTML=[['fleet','plane','Fleet'],['engine','cube','Engine lab'],['ops','grid','Operations'],['lab','scan','Inspection lab'],['signals','nodes','Findings'],['research','research','Research'],['history','log','Activity']].map(([k,i,t])=>'<button class="'+(k===(tab==='study'?'research':tab==='schedule'?'ops':tab)?'on':'')+'" data-tab="'+k+'">'+I(i)+t+'</button>').join('')
+ $('#nav').innerHTML=[['fleet','plane','Fleet'],['agents','nodes','Agents'],['engine','cube','Engine lab'],['ops','grid','Operations'],['lab','scan','Inspection lab'],['signals','layers','Findings'],['research','research','Research'],['history','log','Activity']].map(([k,i,t])=>'<button class="'+(k===(tab==='study'?'research':(tab==='schedule'||tab==='hangar')?'ops':tab)?'on':'')+'" data-tab="'+k+'">'+I(i)+t+'</button>').join('')
 }
 const cards=()=>data.fleet.slice(page,page+4).map((a,j)=>'<button class="card '+(idx===page+j?'on':'')+'" data-act="pick:'+ (page+j)+'"><div class="spread"><span class="mono">'+a.id+'</span>'+tag(a.status)+'</div><img src="thumb'+a.kind+'.png" alt=""><div class="spread"><strong>'+a.model+'</strong><span class="muted">'+a.station+'</span></div></button>').join('')
 function home(t){
- const a=ac()
- root.innerHTML='<div class="home"><section class="hero"><div class="hero-copy enter '+(a.kind===3?'long':'')+'"><span class="eyebrow">Fleet overview</span><h1>'+a.model+'</h1><div class="meta"><span class="mono">'+a.id+'</span><i class="divider"></i>'+a.category+'</div><div class="stats"><div><span class="caps">Station</span><strong>'+a.station+'</strong></div><div><span class="caps">Hangar</span><strong>'+a.hangar+'</strong></div></div><div class="actions">'+txt('inspect',(a.rev?'Resume':'Start')+' inspection '+I('arrow'),'primary')+B('details','layers','Airframe details')+'</div></div><div class="scene" role="region" aria-label="Interactive aircraft"><div class="orbit"></div><div class="shadow"></div><img class="enter" alt="'+a.model+'" src="hero'+a.kind+'.png"><canvas></canvas>'+data.zones.map((z,i)=>'<button class="pin '+(i===0?'focus':'')+'" aria-label="Inspect '+z+'" data-act="zone:'+i+'" style="left:'+ [41,61,79][i]+'%;top:'+[68,52,26][i]+'%"><span>'+z+I('right')+'</span></button>').join('')+'</div><div class="viewtag mono">'+I('cube')+' 3D SIMULATION</div><div class="stageBar"><div class="line">'+I('rotate')+'Drag to orbit <i class="divider"></i> Scroll to zoom</div><div class="toolset">'+B('spin','rotate','Auto orbit','')+B('less','minus','Zoom out','')+B('more','plus','Zoom in','')+'<i class="divider"></i>'+B('reset','reset','Reset camera','')+B('full','expand','Expand 3D view','')+'</div></div></section><section class="rail"><div class="spread"><div class="line"><h2>Aircraft fleet</h2><span class="chip mono">'+data.fleet.length+'</span></div><div class="line">'+txt('registry',I('grid')+'View all','link')+'<i class="divider"></i>'+B('prev','left','Previous group','round')+B('next','right','Next group','round')+'</div></div><div class="cards">'+cards()+'</div></section></div>'
+ const a=ac(),type=data.types[a.kind]
+ root.innerHTML='<div class="home"><section class="hero"><div class="hero-copy enter '+(a.kind===3?'long':'')+'"><span class="eyebrow">'+type.brand+' · Fleet overview</span><h1>'+a.model+'</h1><div class="meta"><span class="mono">'+a.id+'</span><i class="divider"></i>'+a.category+'<i class="divider"></i>'+a.station+'</div><div class="stats"><div><span class="caps">Wingspan</span><strong>'+type.span.toFixed(2)+' m</strong></div><div><span class="caps">Length</span><strong>'+type.length.toFixed(2)+' m</strong></div></div><div class="actions">'+txt('inspect',(a.rev?'Resume':'Start')+' inspection '+I('arrow'),'primary')+B('details','layers','Airframe details')+'</div><button class="missionLink" aria-label="Launch agent mission" data-tab="agents">'+I('nodes')+'Launch agent mission</button></div><div class="scene" role="region" aria-label="Interactive aircraft"><div class="orbit"></div><div class="shadow"></div><img class="enter" alt="'+a.model+'" src="hero'+a.kind+'.png"><canvas></canvas>'+data.zones.map((z,i)=>'<button class="pin '+(i===0?'focus':'')+'" aria-label="Inspect '+z+'" data-act="zone:'+i+'" style="left:'+ [41,61,79][i]+'%;top:'+[68,52,26][i]+'%"><span>'+z+I('right')+'</span></button>').join('')+'</div><div class="viewtag mono">'+I('cube')+' 3D SIMULATION</div><div class="stageBar"><div class="line">'+I('rotate')+'Drag to orbit <i class="divider"></i> Scroll to zoom</div><div class="toolset">'+B('spin','rotate','Auto orbit','')+B('less','minus','Zoom out','')+B('more','plus','Zoom in','')+'<i class="divider"></i>'+B('reset','reset','Reset camera','')+B('full','expand','Expand 3D view','')+'</div></div></section><section class="rail"><div class="spread"><div class="line"><h2>Aircraft fleet</h2><span class="chip mono">'+data.fleet.length+'</span></div><div class="line">'+txt('compare','Compare types','link compareLink')+'<i class="divider compareLink"></i>'+txt('registry',I('grid')+'View all','link')+'<i class="divider"></i>'+B('prev','left','Previous group','round')+B('next','right','Next group','round')+'</div></div><div class="cards">'+cards()+'</div></section></div>'
  show3d(t,'plane')
 }
 async function show3d(t,mode){
@@ -60,8 +60,15 @@ function openSheet(title,html,wide=false){
  sheet.innerHTML='<div class="spread modalTop"><h2>'+title+'</h2>'+B('close','x','Close')+'</div><div class="modalBody">'+html+'</div>'
  if(!sheet.open)sheet.showModal()
 }
+const typeLink=t=>'<a href="'+t.url+'" target="_blank" rel="noopener noreferrer">'+t.source+'</a>'+(t.dimensions?' · <a href="'+t.dimensions+'" target="_blank" rel="noopener noreferrer">Dimensions</a>':'')
 function details(){
- openSheet(ac().model,'<div class="spread"><span class="mono">'+ac().id+' · '+stationName()+'</span>'+tag(ac().status)+'</div><img class="side" alt="" src="hero'+ac().kind+'.png"><p>Fictional '+ac().category.toLowerCase()+' · Select a training assembly to inspect its evidence.</p>'+ac().bays.map((b,i)=>txt('zone:'+i,'<strong>'+data.zones[i]+'</strong>'+tag(b.status)+'<span>'+b.shots+' views</span>'+I('right'),'listRow')).join(''))
+ const a=ac(),t=data.types[a.kind]
+ openSheet((a.kind===3?'':t.brand+' ')+t.model,'<div class="spread"><span class="mono">'+a.id+' · '+stationName()+'</span>'+tag(a.status)+'</div><img class="side" alt="" src="hero'+a.kind+'.png">'+
+ [['Length',t.length+' m'],['Wingspan',t.span.toFixed(2)+' m'],['Height',t.height.toFixed(2)+' m'],['Maximum takeoff mass',t.mtow.toLocaleString('en-IN')+' kg'],['Published range',t.range.toLocaleString('en-IN')+' NM'],['Seating',t.seats],['Engine options',t.engines]].map(([k,v])=>'<div class="spread row typeRow"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+
+ '<p>'+t.basis+' · '+typeLink(t)+'</p><p>Manufacturer specifications apply to the aircraft type. The tail ID, livery, 3D reconstruction, bays and inspection records are illustrative.</p>'+txt('compare','Compare all four types','border')+a.bays.map((b,i)=>txt('zone:'+i,'<strong>'+data.zones[i]+'</strong>'+tag(b.status)+'<span>'+b.shots+' views</span>'+I('right'),'listRow')).join(''))
+}
+function compareTypes(){
+ openSheet('Aircraft reference','<p>Compare the published dimensions and weights. The span bars share a common scale. Range varies with payload, reserves and aircraft configuration.</p><div class="typeCompare">'+data.types.map((t,i)=>'<article><span class="caps">'+t.brand+'</span><h2>'+t.model+'</h2><img src="thumb'+i+'.png" alt=""><strong>'+t.span.toFixed(2)+' m span</strong><div class="track"><i style="width:'+t.span/64.75*100+'%"></i></div><p>'+t.length+' m long · '+t.height+' m high<br>'+t.mtow.toLocaleString('en-IN')+' kg MTOW<br>'+t.range.toLocaleString('en-IN')+' NM · '+t.basis+'<br>'+t.engines+'</p>'+typeLink(t)+txt('pick:'+i,'Open '+t.model,'border')+'</article>').join('')+'</div>',true)
 }
 function settings(){
  openSheet('System details','<p>VYRA / Fleet inspection simulator</p>'+[['Backend',data.hosted?'Render · Python':'Local Python'],['Storage',data.storage],['Agent team','6 inspection + 3 fleet roles'],['Local model',data.model?'Configured':'Planner only'],['n8n webhook',data.automation?'Configured':'Off'],['Aircraft',data.fleet.length+' synthetic twins']].map(([k,v])=>'<div class="spread row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'<p>'+(data.storage!=='Supabase'?data.hosted?'Your demo is isolated. It resets after an hour of inactivity, server restart or capacity eviction. Export your activity to keep a copy.':'Cases stay in memory until server shutdown. Export a record from Activity to keep a copy.':'Changes persist to the configured Supabase project.')+'</p><p>Training only. The simulated camera, models and results cannot establish airworthiness or replace maintenance procedures.</p>'+txt('export',I('download')+'Export activity'))
@@ -71,6 +78,14 @@ async function pageTo(k){
  sheet.close();vis?.destroy();vis=null
  tab=k;const t=++token;nav();$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)
  if(k==='fleet')return home(t)
+ if(k==='agents'||k==='hangar'){
+   root.innerHTML='<div class="loading">Opening workspace…</div>'
+   const {missions,hangar}=await import('./missions.js')
+   if(t!==token)return
+   const open=k==='agents'?missions:hangar
+   await open({root,data,a:ac(),selector:chooser(),zone:bay,api,download,toast,active:()=>token===t,refresh,station:locationFilter||ac().station})
+   return
+ }
  if(k==='engine'){
    const {power}=await import('./power.js')
    if(t!==token)return
@@ -94,6 +109,8 @@ async function act(cmd,v,e){
  if(cmd==='pick')return move(+v)
  if(cmd==='settings')return settings()
  if(cmd==='details')return details()
+ if(cmd==='compare')return compareTypes()
+ if(cmd==='hangar')return pageTo('hangar')
  if(cmd==='prev'||cmd==='next'){page=(page+(cmd==='next'?4:-4)+data.fleet.length)%data.fleet.length;$('.cards').innerHTML=cards();return}
  if(cmd==='inspect'||cmd==='zone'){if(cmd==='zone')bay=+v;return pageTo(cmd==='zone'&&tab==='research'?'research':'lab')}
  if(cmd==='full'){$('.home').classList.toggle('expanded');return}
@@ -312,7 +329,7 @@ function queueControls(){
  return '<div class="actions"><select id="place" aria-label="Filter station"><option value="">All stations</option>'+optionList(data.ops.stations.map(s=>s.name),locationFilter)+'</select><select id="jobType" aria-label="Filter job"><option value="">All tasks</option>'+optionList(groupNames,jobFilter)+'</select></div>'
 }
 function operations(){
- root.innerHTML='<section class="page enter ops"><div class="spread wrap"><div>'+textIntro('Fleet operations / Simulation','Station network','Select a station to filter its inspection queue.')+'</div><div class="actions">'+txt('schedule',I('log')+'Shift planner')+txt('registry',I('scan')+'Batch inspection','primary')+'</div></div><div class="stations"></div><div class="spread wrap"><h2 id="queueTitle">Next inspections</h2>'+queueControls()+'</div><div id="queue"></div><p class="foot">Triage ranks training tasks. Its priority scores represent the simulation’s review order, never aircraft risk. Selecting a row opens the corresponding bay.</p></section>'
+ root.innerHTML='<section class="page enter ops"><div class="spread wrap"><div>'+textIntro('Fleet operations / Simulation','Station network','Select a station to filter its inspection queue.')+'</div><div class="actions">'+txt('hangar',I('cube')+'Hangar planner')+txt('schedule',I('log')+'Shift planner')+txt('registry',I('scan')+'Batch inspection','primary')+'</div></div><div class="stations"></div><div class="spread wrap"><h2 id="queueTitle">Next inspections</h2>'+queueControls()+'</div><div id="queue"></div><p class="foot">Triage ranks training tasks. Its priority scores represent the simulation’s review order, never aircraft risk. Selecting a row opens the corresponding bay.</p></section>'
  updateQueue()
 }
 function updateQueue(){

@@ -22,6 +22,9 @@ COOKIE = '__Host-vyra'
 
 
 class IsolatedStore:
+    def __setattr__(self, name, value):
+        setattr(current.get(),name,value)
+
     def __getattr__(self, name):
         return getattr(current.get(),name)
 

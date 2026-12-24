@@ -1,0 +1,59 @@
+[
+  {
+    "model": "A350-900",
+    "brand": "Airbus",
+    "length": 66.8,
+    "span": 64.75,
+    "height": 17.05,
+    "range": 8300,
+    "mtow": 283000,
+    "seats": "300–350 · typical 3-class",
+    "engines": "Rolls-Royce Trent XWB-84",
+    "basis": "Standard variant · Jan 2025 data",
+    "source": "Airbus A350 family · technical data",
+    "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/airbus-a350-family-facts-and-figures_january-2025.pdf#page=3"
+  },
+  {
+    "model": "A320neo",
+    "brand": "Airbus",
+    "length": 37.57,
+    "span": 35.8,
+    "height": 11.76,
+    "range": 3450,
+    "mtow": 79000,
+    "seats": "150–180 · typical 2-class",
+    "engines": "CFM LEAP-1A or Pratt & Whitney GTF",
+    "basis": "A320neo row · Nov 2025 data",
+    "source": "Airbus A320 family · technical data",
+    "url": "https://www.airbus.com/sites/default/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf#page=5"
+  },
+  {
+    "model": "G800",
+    "brand": "Gulfstream",
+    "length": 30.4,
+    "span": 31.39,
+    "height": 7.78,
+    "range": 8200,
+    "mtow": 47899,
+    "seats": "Up to 19",
+    "engines": "Rolls-Royce Pearl 700",
+    "basis": "Theoretical maximum · Mach 0.85, 8 passengers, 4 crew, NBAA IFR reserves",
+    "source": "Gulfstream G800 · technical specifications",
+    "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g800/"
+  },
+  {
+    "model": "ATR 72-600",
+    "brand": "ATR",
+    "length": 27.166,
+    "span": 27.05,
+    "height": 7.65,
+    "range": 724,
+    "mtow": 23000,
+    "seats": "72 · standard layout",
+    "engines": "Pratt & Whitney Canada PW127XT-M",
+    "basis": "Maximum passenger load at long-range cruise · brochure assumptions",
+    "source": "ATR 72-600 · performance",
+    "url": "https://www.atr-aircraft.com/wp-content/uploads/2026/11/260611-Digital-72_600Brochure-3.pdf#page=2",
+    "dimensions": "https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf#page=1"
+  }
+]
